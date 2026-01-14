@@ -1,0 +1,23 @@
+name: 'ReadyMe README Generator'
+description: 'Automatically fetch and update your GitHub profile README using the ReadyMe API'
+author: 'karthikeyan30'
+
+inputs:
+  api_url:
+    description: 'The full URL to the ReadyMe API endpoint (including parameters)'
+    required: true
+    default: ''
+  output_file:
+    description: 'The file to write the README content to'
+    required: false
+    default: 'README.md'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Fetch README content
+      shell: bash
+      run: |
+        echo "Fetching README from ${{ inputs.api_url }}..."
+        curl -s -f "${{ inputs.api_url }}" -o "${{ inputs.output_file }}" || { echo "Failed to fetch README"; exit 1; }
+        echo "Successfully updated ${{ inputs.output_file }}"
